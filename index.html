@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>Galeri Saputri</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,46 +11,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --bg: #eceff3;
-        --bg-soft: #e2e7ee;
+        --bg: #ffffff;
+        --bg-soft: #f5f5f5;
         --surface: #ffffff;
-        --surface-2: #f4f6f9;
-        --ink: #161a22;
-        --ink-soft: #3c4350;
-        --muted: #68707e;
-        --line: #d3d9e1;
-        --accent: #0b6e63;
-        --accent-strong: #095a51;
-        --accent-soft: #d9efec;
+        --surface-2: #f5f5f5;
+        --ink: #111111;
+        --ink-soft: #333333;
+        --muted: #767676;
+        --line: #e5e5e5;
+        --accent: #111111;
+        --accent-strong: #000000;
+        --accent-soft: #f0f0f0;
         --gold: #b07d1e;
         --danger: #b3372a;
         --danger-soft: #fbe9e6;
         --ok: #1c7c43;
-        --shadow: 0 10px 30px rgba(18, 24, 38, 0.10);
-        --shadow-sm: 0 2px 10px rgba(18, 24, 38, 0.08);
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
         --radius: 16px;
         --radius-sm: 10px;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0e1116;
-          --bg-soft: #12161d;
-          --surface: #171c24;
-          --surface-2: #1d232e;
-          --ink: #eef1f6;
-          --ink-soft: #c3cad6;
-          --muted: #8d96a6;
-          --line: #2a313d;
-          --accent: #2fbfa9;
-          --accent-strong: #5fd8c6;
-          --accent-soft: #123a35;
-          --gold: #d9a83f;
-          --danger: #e0685a;
-          --danger-soft: #3a1e1a;
-          --ok: #4cc38a;
-          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-          --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
-        }
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
@@ -70,21 +49,29 @@
       /* ---------- Header ---------- */
       .topbar {
         position: sticky; top: 0; z-index: 40;
-        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        background: rgba(255, 255, 255, 0.92);
         backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--line);
       }
       .topbar-in {
-        max-width: 1120px; margin: 0 auto; padding: 0.65rem 1rem;
-        display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+        max-width: 1280px; margin: 0 auto; padding: 0.6rem 1rem;
+        display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
       }
-      .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.12rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; margin-right: auto; }
+      .brand { display: flex; align-items: center; gap: 0.55rem; font-weight: 800; font-size: 1.12rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
       .brand svg { width: 30px; height: 30px; flex: none; }
-      .navlink {
-        color: var(--ink-soft); text-decoration: none; font-weight: 600; font-size: 0.92rem;
-        padding: 0.45rem 0.7rem; border-radius: 8px; min-height: 2.25rem; display: inline-flex; align-items: center;
+      .nav-pill {
+        border: none; background: transparent; color: var(--ink-soft);
+        font-weight: 700; font-size: 0.95rem; padding: 0.5rem 0.95rem; border-radius: 999px; min-height: 2.5rem;
       }
-      .navlink:hover { background: var(--surface-2); color: var(--ink); }
+      .nav-pill:hover { background: var(--surface-2); color: var(--ink); }
+      .nav-pill.active { background: var(--ink); color: #fff; }
+      .topbar .search-box { flex: 1 1 220px; max-width: none; }
+      .topbar .search-box input { background: var(--surface-2); border-color: transparent; box-shadow: none; }
+      .topbar .search-box input:focus { outline: 2px solid var(--ink); outline-offset: 0; background: var(--surface); }
+      .topbar .btn { flex: none; }
+      @media (max-width: 720px) {
+        .topbar .search-box { order: 10; flex: 1 1 100%; }
+      }
 
       /* ---------- Buttons ---------- */
       .btn {
@@ -97,7 +84,6 @@
       .btn:active { transform: scale(0.98); }
       .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
       .btn.primary:hover { background: var(--accent-strong); }
-      @media (prefers-color-scheme: dark) { .btn.primary { color: #06231f; } }
       .btn.gold { background: var(--gold); border-color: var(--gold); color: #fff; }
       .btn.danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
       .btn.small { min-height: 2.25rem; padding: 0.35rem 0.8rem; font-size: 0.85rem; }
@@ -105,8 +91,8 @@
       .btn svg { width: 17px; height: 17px; flex: none; }
 
       /* ---------- Layout ---------- */
-      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1rem 3rem; }
-      .hero { padding: 2.2rem 0 1.4rem; }
+      .wrap { max-width: 1280px; margin: 0 auto; padding: 0 1rem 3rem; }
+      .hero { padding: 1.6rem 0 1.2rem; }
       .hero h1 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5rem; max-width: 22ch; }
       .hero p { color: var(--ink-soft); margin: 0; max-width: 62ch; font-size: 1.02rem; }
       .stats { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.2rem; }
@@ -126,13 +112,15 @@
       }
       .banner b { color: var(--accent-strong); }
       .banner.warn { background: #fdf3d8; border-color: #e3cf8f; color: #4a3a08; }
-      @media (prefers-color-scheme: dark) { .banner.warn { background: #33300f; border-color: #6b621f; color: #efe6bd; } }
 
-      /* ---------- Album grid ---------- */
+      /* ---------- Album masonry (gaya Pinterest) ---------- */
       .section-head { display: flex; align-items: center; gap: 0.8rem; margin: 2rem 0 1rem; flex-wrap: wrap; }
       .section-head h2 { margin: 0; font-size: 1.3rem; letter-spacing: -0.01em; }
       .section-head .spacer { flex: 1; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+      .grid { columns: 2; column-gap: 1rem; display: block; }
+      @media (min-width: 720px) { .grid { columns: 3; } }
+      @media (min-width: 1100px) { .grid { columns: 4; } }
+      .grid > .card { break-inside: avoid; margin-bottom: 1rem; display: inline-block; width: 100%; }
       .card {
         background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
         overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
@@ -140,10 +128,10 @@
       }
       button.card { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
       button.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-      .cover { aspect-ratio: 4 / 3; background: var(--bg-soft); position: relative; overflow: hidden; }
-      .cover img { width: 100%; height: 100%; object-fit: cover; }
+      .cover { background: var(--bg-soft); position: relative; overflow: hidden; }
+      .cover img { width: 100%; height: auto; display: block; }
       .cover .empty-cover {
-        position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        position: relative; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center;
         gap: 0.4rem; color: var(--muted); font-size: 0.85rem; font-weight: 600; text-align: center; padding: 1rem;
       }
       .cover .empty-cover svg { width: 42px; height: 42px; opacity: 0.6; }
@@ -176,7 +164,6 @@
       }
       .chip:hover { background: var(--surface-2); color: var(--ink); }
       .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-      @media (prefers-color-scheme: dark) { .chip.active { color: #06231f; } }
       .sort-wrap { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.9rem; color: var(--muted); margin-left: auto; }
       .sort-wrap select {
         border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px;
@@ -207,13 +194,15 @@
       .album-head p { color: var(--muted); margin: 0; }
       .album-tools { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; align-items: center; }
       .progress { font-size: 0.9rem; color: var(--accent-strong); font-weight: 700; min-height: 1.2em; }
-      .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.6rem; }
-      @media (min-width: 720px) { .photo-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.8rem; } }
+      .photo-grid { columns: 2; column-gap: 0.6rem; display: block; }
+      @media (min-width: 720px) { .photo-grid { columns: 3; column-gap: 0.8rem; } }
+      @media (min-width: 1100px) { .photo-grid { columns: 4; } }
       .photo {
         position: relative; border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-soft);
-        border: 1px solid var(--line); padding: 0; cursor: zoom-in; aspect-ratio: 1 / 1; width: 100%;
+        border: 1px solid var(--line); padding: 0; cursor: zoom-in; width: 100%;
+        break-inside: avoid; margin-bottom: 0.6rem; display: block;
       }
-      .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+      .photo img { width: 100%; height: auto; display: block; transition: transform .25s ease; }
       .photo:hover img { transform: scale(1.04); }
       .photo .photo-del {
         position: absolute; top: 0.45rem; right: 0.45rem; z-index: 2;
@@ -336,8 +325,12 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="14" rx="2.5"/><circle cx="12" cy="13" r="3.6"/><path d="M8.5 6l1.4-2.2h4.2L15.5 6"/></svg>
           Galeri Saputri
         </a>
-        <a class="navlink" href="#daftar-album">Album</a>
-        <a class="navlink" href="#panduan">Panduan Pemilik</a>
+        <button class="nav-pill active" id="navHome" type="button">Home</button>
+        <button class="nav-pill" id="navExplore" type="button">Explore</button>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          <input type="search" id="inputCari" placeholder="Cari album atau nama foto…" aria-label="Cari album atau nama foto" />
+        </div>
         <button class="btn small primary" id="btnLoginOpen" type="button">Masuk Pemilik</button>
         <button class="btn small hidden" id="btnLogout" type="button">Keluar</button>
       </div>
@@ -372,7 +365,7 @@
             <div class="owner-grid">
               <div class="field" style="margin:0">
                 <label for="inputJudulAlbum">Judul album</label>
-                <input id="inputJudulAlbum" type="text" placeholder="mis. Liburan ke Pantai 2026" required maxlength="120" />
+                <input id="inputJudulAlbum" type="text" placeholder="mis. Travel ke Pantai 2026" required maxlength="120" />
               </div>
               <div class="field" style="margin:0">
                 <label for="inputDeskripsiAlbum">Deskripsi (boleh kosong)</label>
@@ -394,10 +387,6 @@
           <span style="color:var(--muted); font-size:0.88rem" id="albumCountLabel"></span>
         </div>
         <div class="toolbar">
-          <div class="search-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-            <input type="search" id="inputCari" placeholder="Cari album atau nama foto…" aria-label="Cari album atau nama foto" />
-          </div>
           <div class="chips" id="chipKategori" role="group" aria-label="Filter kategori album"></div>
           <label class="sort-wrap">Urutkan
             <select id="selectUrutan" aria-label="Urutan album">
@@ -480,6 +469,22 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-4.5-4.5a1.5 1.5 0 0 0-2 0L7 19"/></svg>
           <h3>Album ini masih kosong</h3>
           <p id="photoEmptyText">Belum ada foto di album ini. Ini adalah contoh tampilan album kosong — begitu pemilik mengunggah foto, foto akan muncul di sini sebagai kisi galeri.</p>
+        </div>
+      </section>
+
+      <!-- ===================== EXPLORE ===================== -->
+      <section id="viewExplore" class="hidden">
+        <div class="section-head">
+          <h2>Explore</h2>
+          <div class="spacer"></div>
+          <span style="color:var(--muted); font-size:0.88rem" id="exploreCountLabel"></span>
+        </div>
+        <p style="color:var(--muted); margin:0 0 1rem">Semua foto dari semua album, terbaru dulu. Klik foto untuk melihatnya dalam ukuran penuh.</p>
+        <div class="photo-grid" id="exploreGrid"></div>
+        <div class="empty-state hidden" id="exploreEmpty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-4.5-4.5a1.5 1.5 0 0 0-2 0L7 19"/></svg>
+          <h3>Belum ada foto</h3>
+          <p>Belum ada foto di galeri ini.</p>
         </div>
       </section>
 
@@ -651,7 +656,7 @@ $$;</div>
           <ol>
             <li>Buka galeri Anda, klik <b>Masuk Pemilik</b> di kanan atas.</li>
             <li>Masukkan email &amp; kata sandi pemilik yang dibuat di Supabase (Langkah 1 nomor 5), klik <b>Masuk</b>.</li>
-            <li>Di panel <b>Buat Album Baru</b>, isi judul, pilih <b>kategori</b> album (Liburan, Keluarga, Alam, Kuliner, Acara, Hobi, atau Lainnya), lalu klik <b>+ Buat Album</b>. Kategori tampil sebagai tombol saring di halaman utama, berdampingan dengan kotak pencarian dan pilihan urutan <b>Terbaru / Terpopuler</b>.</li>
+            <li>Di panel <b>Buat Album Baru</b>, isi judul, pilih <b>kategori</b> album (Photography, Fashion, Travel, Portrait, Lifestyle, atau Lainnya), lalu klik <b>+ Buat Album</b>. Kategori tampil sebagai tombol saring di halaman utama, berdampingan dengan kotak pencarian dan pilihan urutan <b>Terbaru / Terpopuler</b>.</li>
             <li>Klik kartu album yang baru dibuat untuk membukanya.</li>
             <li>Di kotak <b>Unggah foto ke album ini</b>, pilih foto dari perangkat Anda (boleh banyak sekaligus), lalu klik <b>Unggah Foto</b>. Foto pertama otomatis menjadi sampul album.</li>
             <li>Untuk mengubah judul album atau menghapus album/foto, buka albumnya saat sedang masuk sebagai pemilik — tombolnya ada di dalam album. Pengunjung yang tidak masuk hanya bisa melihat dan mengunduh.</li>
@@ -664,7 +669,7 @@ $$;</div>
     <footer>
       <div class="foot-in">
         <span>Galeri Saputri — album foto publik.</span>
-        <span>Foto tersimpan di Supabase · Website dihosting di Netlify</span>
+        <span><a href="#panduan">Panduan Pemilik</a> · Foto tersimpan di Supabase · Website dihosting di Netlify</span>
       </div>
     </footer>
 
@@ -763,7 +768,7 @@ $$;</div>
       }
 
       /* ---------- Data contoh (hanya tampil bila belum terkonfigurasi) ---------- */
-      var KATEGORI = ["Liburan", "Keluarga", "Alam", "Kuliner", "Acara", "Hobi", "Lainnya"];
+      var KATEGORI = ["Photography", "Fashion", "Travel", "Portrait", "Lifestyle", "Lainnya"];
 
       function fotoContoh(id, albumId, url, nama, tayang, tanggal) {
         return { id: id, album_id: albumId, url: url, nama: nama, path_storage: "", tayang: tayang, dibuat_pada: tanggal };
@@ -798,7 +803,7 @@ $$;</div>
       var CONTOH_ALBUMS = [
         albumContoh("contoh-alam", "Gunung & Sawah", "Bromo, Semeru, dan terasering Bali dalam satu perjalanan.", "Alam", "2026-12-10T07:00:00+07:00"),
         albumContoh("contoh-kuliner", "Kuliner Nusantara", "Nasi goreng, sate, rendang, dan sambal — favorit keluarga.", "Kuliner", "2026-12-02T12:00:00+07:00"),
-        albumContoh("contoh-pantai", "Liburan ke Pantai", "Pasir putih, pohon kelapa, dan laut toska.", "Liburan", "2026-11-20T09:00:00+07:00"),
+        albumContoh("contoh-pantai", "Travel ke Pantai", "Pasir putih, pohon kelapa, dan laut toska.", "Travel", "2026-11-20T09:00:00+07:00"),
         { id: "contoh", judul: "Album Contoh", deskripsi: "Contoh album kosong — beginilah tampilan album yang belum berisi foto.", kategori: "Lainnya", sampul_url: "", dibuat_pada: "2026-10-05T09:00:00+07:00", jumlah_foto: 0, total_tayang: 0, contoh: true }
       ];
 
@@ -1012,12 +1017,18 @@ $$;</div>
         });
       }
 
+      function setNavAktif(nama) {
+        $("navHome").classList.toggle("active", nama === "home");
+        $("navExplore").classList.toggle("active", nama === "explore");
+      }
       function bukaAlbum(id) {
         var album = state.albums.find(function (a) { return a.id === id; });
         if (!album) return;
         state.albumAktif = album;
         $("viewHome").classList.add("hidden");
+        $("viewExplore").classList.add("hidden");
         $("viewAlbum").classList.remove("hidden");
+        setNavAktif("home");
         $("albumTitle").textContent = album.judul;
         $("albumMeta").textContent =
           (album.deskripsi ? album.deskripsi + " · " : "") +
@@ -1072,10 +1083,65 @@ $$;</div>
       }
       function kembaliKeBeranda() {
         $("viewAlbum").classList.add("hidden");
+        $("viewExplore").classList.add("hidden");
         $("viewHome").classList.remove("hidden");
         state.albumAktif = null;
+        setNavAktif("home");
         muatAlbum();
         window.scrollTo({ top: 0 });
+      }
+
+      /* ============================================================
+         EXPLORE — semua foto dari semua album (masonry)
+         ============================================================ */
+      function bukaExplore() {
+        state.albumAktif = null;
+        $("viewHome").classList.add("hidden");
+        $("viewAlbum").classList.add("hidden");
+        $("viewExplore").classList.remove("hidden");
+        setNavAktif("explore");
+        muatExplore();
+        window.scrollTo({ top: 0 });
+      }
+      function muatExplore() {
+        var grid = $("exploreGrid");
+        if (!terkonfigurasi) {
+          var semua = [];
+          Object.keys(CONTOH_FOTO).forEach(function (k) {
+            (CONTOH_FOTO[k] || []).forEach(function (f) { semua.push(f); });
+          });
+          state.fotos = semua;
+          renderExplore();
+          return;
+        }
+        sb.from("foto").select("id, album_id, url, nama, path_storage, tayang, dibuat_pada")
+          .order("dibuat_pada", { ascending: false }).limit(60)
+          .then(function (res) {
+            if (res.error) { toast("Gagal memuat Explore: " + res.error.message); return; }
+            state.fotos = res.data || [];
+            renderExplore();
+          });
+      }
+      function renderExplore() {
+        var grid = $("exploreGrid");
+        $("exploreEmpty").classList.toggle("hidden", state.fotos.length > 0);
+        $("exploreCountLabel").textContent = state.fotos.length ? state.fotos.length + " foto" : "";
+        grid.innerHTML = state.fotos.map(function (f, i) {
+          var chipTayang = '<span class="photo-views">' + ikonMata() + formatAngka(f.tayang || 0) + "</span>";
+          return '<div class="photo" role="button" tabindex="0" data-foto-explore="' + i + '">' + chipTayang +
+            '<img src="' + esc(f.url) + '" alt="' + esc(f.nama || "Foto") + '" loading="lazy" /></div>';
+        }).join("");
+        grid.querySelectorAll("[data-foto-explore]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            bukaLightbox(parseInt(el.getAttribute("data-foto-explore"), 10));
+          });
+          el.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              bukaLightbox(parseInt(el.getAttribute("data-foto-explore"), 10));
+            }
+          });
+        });
       }
 
       /* ============================================================
@@ -1349,6 +1415,7 @@ $$;</div>
         isiOpsiKategori($("inputKategoriAlbum"));
         isiOpsiKategori($("inputEditKategori"));
         $("inputCari").addEventListener("input", function () {
+          if (!$("viewExplore").classList.contains("hidden")) kembaliKeBeranda();
           state.filter.cari = $("inputCari").value;
           renderDaftar();
         });
@@ -1365,6 +1432,8 @@ $$;</div>
         });
         $("demoBanner").classList.toggle("hidden", terkonfigurasi);
         $("brandHome").addEventListener("click", function (e) { e.preventDefault(); kembaliKeBeranda(); });
+        $("navHome").addEventListener("click", kembaliKeBeranda);
+        $("navExplore").addEventListener("click", bukaExplore);
         $("btnBack").addEventListener("click", kembaliKeBeranda);
         $("btnZip").addEventListener("click", unduhZip);
 
