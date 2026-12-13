@@ -148,6 +148,27 @@
       .card-meta svg { width: 15px; height: 15px; }
       .card-actions { display: flex; gap: 0.5rem; padding: 0 1rem 1rem; flex-wrap: wrap; }
 
+      /* ---------- Suka & Waitlist (pengunjung) ---------- */
+      .user-chip { display: inline-flex; align-items: center; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .suka-btn { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); font-weight: 700; font-size: 0.85rem; padding: 0.35rem 0.8rem; border-radius: 999px; min-height: 2.25rem; }
+      .suka-btn:hover { background: var(--surface-2); color: var(--ink); }
+      .suka-btn svg { width: 16px; height: 16px; }
+      .suka-btn.disukai { background: #fdecec; border-color: #f3c2c2; color: var(--danger); }
+      .suka-btn.disukai svg { fill: currentColor; }
+      .waitlist-btn { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); font-weight: 700; font-size: 0.85rem; padding: 0.35rem 0.8rem; border-radius: 999px; min-height: 2.25rem; }
+      .waitlist-btn:hover { background: var(--surface-2); color: var(--ink); }
+      .waitlist-btn svg { width: 16px; height: 16px; }
+      .waitlist-btn.tersimpan { background: #fdf3d8; border-color: #e3cf8f; color: #4a3a08; }
+      .photo .photo-aksi { position: absolute; right: 0.45rem; bottom: 0.45rem; z-index: 2; display: flex; gap: 0.35rem; }
+      .mini-aksi { display: inline-flex; align-items: center; gap: 0.3rem; background: rgba(10, 14, 20, 0.72); color: #fff; border: 1px solid transparent; font-size: 0.74rem; font-weight: 700; padding: 0.25rem 0.55rem; border-radius: 999px; backdrop-filter: blur(4px); min-height: 1.9rem; }
+      .mini-aksi svg { width: 14px; height: 14px; }
+      .mini-aksi.disukai { background: #b3372a; }
+      .mini-aksi.disukai svg { fill: currentColor; }
+      .mini-aksi.tersimpan { background: #b07d1e; }
+      .lb-btn.disukai { background: #b3372a; border-color: #b3372a; }
+      .lb-btn.disukai svg { fill: currentColor; }
+      .lb-btn.tersimpan { background: #b07d1e; border-color: #b07d1e; }
+
       /* ---------- Pilih galeri (beranda) ---------- */
       .pilih-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1.2rem; }
       @media (min-width: 720px) { .pilih-grid { grid-template-columns: 1fr 1fr; } }
@@ -339,10 +360,13 @@
         </a>
         <button class="nav-pill active" id="navHome" type="button">Home</button>
         <button class="nav-pill" id="navExplore" type="button">Explore</button>
+        <button class="nav-pill hidden" id="navWaitlist" type="button">Waitlist Saya</button>
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
           <input type="search" id="inputCari" placeholder="Cari album atau nama foto…" aria-label="Cari album atau nama foto" />
         </div>
+        <span class="user-chip hidden" id="userChip"></span>
+        <button class="btn small primary" id="btnMasuk" type="button">Masuk</button>
         <button class="btn small hidden" id="btnLogout" type="button">Keluar</button>
       </div>
     </header>
@@ -512,6 +536,23 @@
         </div>
       </section>
 
+      <!-- ===================== WAITLIST SAYA ===================== -->
+      <section id="viewWaitlist" class="hidden">
+        <div class="section-head">
+          <h2>Waitlist Saya</h2>
+          <div class="spacer"></div>
+          <span style="color:var(--muted); font-size:0.88rem" id="waitlistCountLabel"></span>
+        </div>
+        <p style="color:var(--muted); margin:0 0 1rem" id="waitlistSub">Album dan foto yang kamu simpan. Klik untuk membukanya, atau tekan tombolnya lagi untuk menghapus dari daftar ini.</p>
+        <div class="grid" id="waitlistAlbumGrid"></div>
+        <div class="photo-grid" id="waitlistFotoGrid" style="margin-top:1rem"></div>
+        <div class="empty-state hidden" id="waitlistEmpty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <h3>Waitlist masih kosong</h3>
+          <p>Kamu belum menyimpan apa pun. Buka album atau foto, lalu tekan tombol + Waitlist.</p>
+        </div>
+      </section>
+
       <!-- ===================== PANDUAN ===================== -->
     </main>
 
@@ -527,6 +568,8 @@
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ukuran penuh">
       <div class="lb-top">
         <span class="lb-name" id="lbName"></span>
+        <button class="btn small lb-btn suka-btn" id="lbSuka" type="button" aria-pressed="false" aria-label="Sukai foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="suka-angka">0</span></button>
+        <button class="btn small lb-btn waitlist-btn" id="lbWaitlist" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="waitlist-label">+ Waitlist</span></button>
         <button class="btn small lb-btn" id="lbDownload" type="button">Unduh Foto</button>
         <button class="icon-btn lb-btn" id="lbClose" type="button" aria-label="Tutup" style="background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.25); color:#fff">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -561,6 +604,34 @@
           <div class="form-msg" id="msgLogin" role="status"></div>
         </form>
         <p class="sub" style="margin-top:1rem">Kata sandi diperiksa langsung oleh Supabase — tidak disimpan di website ini dan tidak tertulis di kode mana pun.</p>
+      </div>
+    </div>
+
+    <!-- ===================== MODAL MASUK PENGUNJUNG ===================== -->
+    <div class="modal-back" id="pengunjungModal">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pengunjungTitle">
+        <h3 id="pengunjungTitle">Masuk sebagai Pengunjung</h3>
+        <p class="sub" id="pengunjungSub">Masuk untuk menyukai dan menyimpan foto ke Waitlist kamu.</p>
+        <div class="chips" style="margin-bottom:1rem">
+          <button class="chip active" type="button" id="tabMasuk">Masuk</button>
+          <button class="chip" type="button" id="tabDaftar">Daftar</button>
+        </div>
+        <form id="formPengunjung">
+          <div class="field">
+            <label for="inputEmailPengunjung">Email</label>
+            <input id="inputEmailPengunjung" type="email" autocomplete="email" required placeholder="email@kamu.com" />
+          </div>
+          <div class="field">
+            <label for="inputSandiPengunjung">Kata sandi</label>
+            <input id="inputSandiPengunjung" type="password" autocomplete="current-password" required placeholder="Minimal 6 karakter" minlength="6" />
+          </div>
+          <div class="form-row">
+            <button class="btn primary" type="submit" style="flex:1" id="btnPengunjungSubmit">Masuk</button>
+            <button class="btn" type="button" id="btnPengunjungCancel">Batal</button>
+          </div>
+          <div class="form-msg" id="msgPengunjung" role="status"></div>
+        </form>
+        <p class="sub" style="margin-top:1rem">Akun pengunjung hanya untuk menyukai dan menyimpan (waitlist). Pengunjung tidak bisa membuat album, mengunggah, atau menghapus apa pun.</p>
       </div>
     </div>
 
@@ -673,8 +744,22 @@
         user: null,
         lbIndex: 0,
         filter: { cari: "", kategori: "Semua", urutan: "terbaru" },
-        namaFoto: {}
+        namaFoto: {},
+        suka: {},
+        jumlahSuka: {},
+        waitlist: {},
+        waitlistAlbums: [],
+        waitlistFotos: []
       };
+
+      /* Email pemilik galeri — SATU-SATUNYA akun yang boleh memakai
+         fitur pemilik (buat album, unggah, ubah, hapus). Pengunjung yang
+         masuk memakai akun lain TIDAK PERNAH dianggap pemilik. */
+      var EMAIL_PEMILIK = "ssendut90@gmail.com";
+      function apakahPemilik() {
+        return !!state.user && state.user.email === EMAIL_PEMILIK;
+      }
+      function kunciSuka(targetType, targetId) { return targetType + ":" + targetId; }
 
       /* ---------- Util ---------- */
       function $(id) { return document.getElementById(id); }
@@ -855,8 +940,8 @@
             : '<div class="empty-cover">' + ikonFoto() + '<span>Belum ada foto</span></div>';
           var lencana = a.contoh ? '<span class="badge contoh">CONTOH</span>' : "";
           var lencanaKat = '<span class="badge kat">' + esc(a.kategori || "Lainnya") + "</span>";
-          var aksiHapus = (state.user && !a.contoh)
-            ? '<div class="card-actions"><button class="btn small danger" type="button" data-hapus-album="' + esc(a.id) + '">Hapus Album</button></div>'
+          var tombolHapusAlbum = (apakahPemilik() && !a.contoh)
+            ? '<button class="btn small danger" type="button" data-hapus-album="' + esc(a.id) + '">Hapus Album</button>'
             : "";
           return '<div class="card">' +
             '<button class="card" type="button" data-buka-album="' + esc(a.id) + '" style="border:none; box-shadow:none; border-radius:0">' +
@@ -870,7 +955,8 @@
                   '<span>' + ikonKalender() + formatTanggal(a.dibuat_pada) + '</span>' +
                 '</span>' +
               '</span>' +
-            '</button>' + aksiHapus + '</div>';
+            '</button>' +
+            '<div class="card-actions">' + tombolSukaHtml("album", a.id) + tombolWaitlistHtml("album", a.id) + tombolHapusAlbum + '</div></div>';
         }).join("");
         grid.querySelectorAll("[data-buka-album]").forEach(function (el) {
           el.addEventListener("click", function () { bukaAlbum(el.getAttribute("data-buka-album")); });
@@ -878,11 +964,13 @@
         grid.querySelectorAll("[data-hapus-album]").forEach(function (el) {
           el.addEventListener("click", function () { hapusAlbum(el.getAttribute("data-hapus-album")); });
         });
+        ikatTombolSukaWaitlist(grid);
       }
 
       function setNavAktif(nama) {
         $("navHome").classList.toggle("active", nama === "home");
         $("navExplore").classList.toggle("active", nama === "explore");
+        $("navWaitlist").classList.toggle("active", nama === "waitlist");
       }
       var ORANG = {
         saputri: { nama: "Saputri", judul: "Galeri Saputri", desc: "Album foto Saputri." },
@@ -897,6 +985,7 @@
         $("viewHome").classList.add("hidden");
         $("viewAlbum").classList.add("hidden");
         $("viewExplore").classList.add("hidden");
+        $("viewWaitlist").classList.add("hidden");
         $("viewPilih").classList.remove("hidden");
         setNavAktif("");
         renderPilih();
@@ -932,6 +1021,7 @@
         $("viewPilih").classList.add("hidden");
         $("viewAlbum").classList.add("hidden");
         $("viewExplore").classList.add("hidden");
+        $("viewWaitlist").classList.add("hidden");
         $("viewHome").classList.remove("hidden");
         setNavAktif("home");
         $("galeriTitle").textContent = ORANG[p].judul;
@@ -951,6 +1041,7 @@
         $("viewHome").classList.add("hidden");
         $("viewExplore").classList.add("hidden");
         $("viewPilih").classList.add("hidden");
+        $("viewWaitlist").classList.add("hidden");
         $("viewAlbum").classList.remove("hidden");
         setNavAktif("home");
         $("albumTitle").textContent = album.judul;
@@ -960,7 +1051,7 @@
           (album.deskripsi ? album.deskripsi + " · " : "") +
           "Kategori " + (album.kategori || "Lainnya") + " · " +
           album.jumlah_foto + " foto · " + formatAngka(album.total_tayang || 0) + " kali dilihat · dibuat " + formatTanggal(album.dibuat_pada);
-        $("uploadBox").classList.toggle("hidden", !(state.user && !album.contoh));
+        $("uploadBox").classList.toggle("hidden", !(apakahPemilik() && !album.contoh));
         $("btnZip").disabled = album.jumlah_foto === 0;
         $("zipProgress").textContent = "";
         window.scrollTo({ top: 0 });
@@ -981,16 +1072,17 @@
         var grid = $("photoGrid");
         $("photoEmpty").classList.toggle("hidden", state.fotos.length > 0);
         grid.innerHTML = state.fotos.map(function (f, i) {
-          var tombolHapus = state.user
+          var tombolHapus = apakahPemilik()
             ? '<span class="photo-del"><button class="icon-btn danger" type="button" data-hapus-foto="' + esc(f.id) + '" aria-label="Hapus foto ' + esc(f.nama || "") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0l-.8 12a2 2 0 0 1-2 1.9H8.8a2 2 0 0 1-2-1.9L6 7"/></svg></button></span>'
             : "";
           var chipTayang = '<span class="photo-views" data-tayang-chip="' + i + '">' + ikonMata() + formatAngka(f.tayang || 0) + "</span>";
           return '<div class="photo" role="button" tabindex="0" data-foto="' + i + '">' + tombolHapus + chipTayang +
+            '<span class="photo-aksi">' + tombolSukaHtml("foto", f.id, true) + tombolWaitlistHtml("foto", f.id, true) + '</span>' +
             '<img src="' + esc(f.url) + '" alt="' + esc(f.nama || "Foto") + '" loading="lazy" /></div>';
         }).join("");
         grid.querySelectorAll("[data-foto]").forEach(function (el) {
           el.addEventListener("click", function (e) {
-            if (e.target.closest("[data-hapus-foto]")) return;
+            if (e.target.closest("[data-hapus-foto], [data-suka], [data-waitlist]")) return;
             bukaLightbox(parseInt(el.getAttribute("data-foto"), 10));
           });
           el.addEventListener("keydown", function (e) {
@@ -1006,6 +1098,7 @@
             hapusFoto(el.getAttribute("data-hapus-foto"));
           });
         });
+        ikatTombolSukaWaitlist(grid);
       }
       function kembaliKeBeranda() {
         tampilBeranda();
@@ -1020,6 +1113,7 @@
         $("viewHome").classList.add("hidden");
         $("viewAlbum").classList.add("hidden");
         $("viewPilih").classList.add("hidden");
+        $("viewWaitlist").classList.add("hidden");
         $("viewExplore").classList.remove("hidden");
         setNavAktif("explore");
         $("exploreSub").textContent = state.galeri
@@ -1074,10 +1168,12 @@
           var i = state.fotos.indexOf(f);
           var chipTayang = '<span class="photo-views">' + ikonMata() + formatAngka(f.tayang || 0) + "</span>";
           return '<div class="photo" role="button" tabindex="0" data-foto-explore="' + i + '">' + chipTayang +
+            '<span class="photo-aksi">' + tombolSukaHtml("foto", f.id, true) + tombolWaitlistHtml("foto", f.id, true) + '</span>' +
             '<img src="' + esc(f.url) + '" alt="' + esc(f.nama || "Foto") + '" loading="lazy" /></div>';
         }).join("");
         grid.querySelectorAll("[data-foto-explore]").forEach(function (el) {
-          el.addEventListener("click", function () {
+          el.addEventListener("click", function (e) {
+            if (e.target.closest("[data-suka], [data-waitlist]")) return;
             bukaLightbox(parseInt(el.getAttribute("data-foto-explore"), 10));
           });
           el.addEventListener("keydown", function (e) {
@@ -1087,6 +1183,7 @@
             }
           });
         });
+        ikatTombolSukaWaitlist(grid);
       }
 
       /* ============================================================
@@ -1113,6 +1210,10 @@
         $("lbViews").innerHTML = ikonMata() + " Dilihat " + formatAngka(f.tayang || 0) + " kali";
         $("lbPrev").style.visibility = state.fotos.length > 1 ? "visible" : "hidden";
         $("lbNext").style.visibility = state.fotos.length > 1 ? "visible" : "hidden";
+        $("lbSuka").setAttribute("data-suka", kunciSuka("foto", f.id));
+        $("lbWaitlist").setAttribute("data-waitlist", kunciSuka("foto", f.id));
+        perbaruiTombolSuka("foto", f.id);
+        perbaruiTombolWaitlist("foto", f.id);
         catatTayangFoto(f);
       }
       /* Tayang foto: +1 setiap foto tampil ukuran penuh.
@@ -1140,6 +1241,296 @@
         if (!n) return;
         state.lbIndex = (state.lbIndex + arah + n) % n;
         perbaruiLightbox();
+      }
+
+      /* ============================================================
+         PENGUNJUNG — masuk/daftar, suka, waitlist
+         Pengunjung HANYA bisa menyukai & menyimpan. Semua aksi
+         pemilik tetap dikunci lewat apakahPemilik().
+         ============================================================ */
+      function ikonHati() {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+      }
+      function ikonSimpan() {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+      }
+      function tombolSukaHtml(targetType, targetId, mini) {
+        var k = kunciSuka(targetType, targetId);
+        var disukai = !!state.suka[k];
+        var jumlah = state.jumlahSuka[k] || 0;
+        var cls = mini ? "mini-aksi" : "suka-btn";
+        return '<button class="' + cls + (disukai ? ' disukai' : '') + '" type="button" data-suka="' + k + '" aria-pressed="' + (disukai ? "true" : "false") + '" aria-label="Sukai">' + ikonHati() + '<span class="suka-angka">' + formatAngka(jumlah) + '</span></button>';
+      }
+      function tombolWaitlistHtml(targetType, targetId, mini) {
+        var k = kunciSuka(targetType, targetId);
+        var tersimpan = !!state.waitlist[k];
+        var label = tersimpan ? "Tersimpan" : (mini ? "Simpan" : "+ Waitlist");
+        var cls = mini ? "mini-aksi" : "waitlist-btn";
+        return '<button class="' + cls + (tersimpan ? ' tersimpan' : '') + '" type="button" data-waitlist="' + k + '" aria-pressed="' + (tersimpan ? "true" : "false") + '">' + ikonSimpan() + '<span class="waitlist-label">' + label + '</span></button>';
+      }
+      function perbaruiTombolSuka(targetType, targetId) {
+        var k = kunciSuka(targetType, targetId);
+        var jumlah = state.jumlahSuka[k] || 0;
+        var disukai = !!state.suka[k];
+        document.querySelectorAll('[data-suka="' + k + '"]').forEach(function (el) {
+          el.classList.toggle("disukai", disukai);
+          el.setAttribute("aria-pressed", disukai ? "true" : "false");
+          var angka = el.querySelector(".suka-angka");
+          if (angka) angka.textContent = formatAngka(jumlah);
+        });
+      }
+      function perbaruiTombolWaitlist(targetType, targetId) {
+        var k = kunciSuka(targetType, targetId);
+        var tersimpan = !!state.waitlist[k];
+        document.querySelectorAll('[data-waitlist="' + k + '"]').forEach(function (el) {
+          el.classList.toggle("tersimpan", tersimpan);
+          el.setAttribute("aria-pressed", tersimpan ? "true" : "false");
+          var label = el.querySelector(".waitlist-label");
+          if (label) label.textContent = tersimpan ? "Tersimpan" : (el.classList.contains("mini-aksi") ? "Simpan" : "+ Waitlist");
+        });
+      }
+      function ikatTombolSukaWaitlist(wadah) {
+        wadah.querySelectorAll("[data-suka]").forEach(function (el) {
+          el.addEventListener("click", function (e) {
+            e.stopPropagation();
+            var p = el.getAttribute("data-suka").split(":");
+            alihSuka(p[0], p[1]);
+          });
+        });
+        wadah.querySelectorAll("[data-waitlist]").forEach(function (el) {
+          el.addEventListener("click", function (e) {
+            e.stopPropagation();
+            var p = el.getAttribute("data-waitlist").split(":");
+            alihWaitlist(p[0], p[1]);
+          });
+        });
+      }
+      function alihSuka(targetType, targetId) {
+        if (!state.user) { bukaModalPengunjung("Masuk dulu untuk menyukai."); return; }
+        var k = kunciSuka(targetType, targetId);
+        var sudah = !!state.suka[k];
+        if (sudah) delete state.suka[k]; else state.suka[k] = true;
+        state.jumlahSuka[k] = Math.max(0, (state.jumlahSuka[k] || 0) + (sudah ? -1 : 1));
+        perbaruiTombolSuka(targetType, targetId);
+        if (!terkonfigurasi || !sb) return; // mode contoh: cukup di memori sesi ini
+        var janji = sudah
+          ? sb.from("suka").delete().eq("user_id", state.user.id).eq("target_type", targetType).eq("target_id", targetId)
+          : sb.from("suka").insert({ user_id: state.user.id, target_type: targetType, target_id: targetId });
+        janji.then(function (res) {
+          if (res.error) {
+            if (sudah) state.suka[k] = true; else delete state.suka[k];
+            state.jumlahSuka[k] = Math.max(0, (state.jumlahSuka[k] || 0) + (sudah ? 1 : -1));
+            perbaruiTombolSuka(targetType, targetId);
+            toast("Gagal menyimpan suka. Coba lagi.");
+          }
+        });
+      }
+      function alihWaitlist(targetType, targetId) {
+        if (!state.user) { bukaModalPengunjung("Masuk dulu untuk menyimpan ke Waitlist."); return; }
+        var k = kunciSuka(targetType, targetId);
+        var sudah = !!state.waitlist[k];
+        if (sudah) delete state.waitlist[k]; else state.waitlist[k] = true;
+        perbaruiTombolWaitlist(targetType, targetId);
+        if (!$("viewWaitlist").classList.contains("hidden")) renderWaitlist();
+        if (!terkonfigurasi || !sb) return; // mode contoh: cukup di memori sesi ini
+        var janji = sudah
+          ? sb.from("waitlist").delete().eq("user_id", state.user.id).eq("target_type", targetType).eq("target_id", targetId)
+          : sb.from("waitlist").insert({ user_id: state.user.id, target_type: targetType, target_id: targetId });
+        janji.then(function (res) {
+          if (res.error) {
+            if (sudah) state.waitlist[k] = true; else delete state.waitlist[k];
+            perbaruiTombolWaitlist(targetType, targetId);
+            if (!$("viewWaitlist").classList.contains("hidden")) renderWaitlist();
+            toast("Gagal menyimpan ke Waitlist. Coba lagi.");
+          }
+        });
+      }
+      /* Muat jumlah suka (publik) + suka & waitlist milik pengguna ini.
+         Dipanggil setiap kali status login berubah. Bila tabel suka /
+         waitlist belum dibuat di Supabase, permintaan gagal diam-diam
+         dan tombol tetap tampil dengan angka 0. */
+      function muatSukaDanWaitlist() {
+        state.suka = {};
+        state.jumlahSuka = {};
+        state.waitlist = {};
+        if (!terkonfigurasi || !sb) { renderUlang(); return; }
+        sb.from("suka").select("target_type, target_id").then(function (res) {
+          if (res.error) return;
+          (res.data || []).forEach(function (r) {
+            var k = kunciSuka(r.target_type, r.target_id);
+            state.jumlahSuka[k] = (state.jumlahSuka[k] || 0) + 1;
+          });
+          renderUlang();
+        });
+        if (!state.user) return;
+        sb.from("suka").select("target_type, target_id").eq("user_id", state.user.id).then(function (res) {
+          if (res.error) return;
+          (res.data || []).forEach(function (r) { state.suka[kunciSuka(r.target_type, r.target_id)] = true; });
+          renderUlang();
+        });
+        sb.from("waitlist").select("target_type, target_id").eq("user_id", state.user.id).then(function (res) {
+          if (res.error) return;
+          (res.data || []).forEach(function (r) { state.waitlist[kunciSuka(r.target_type, r.target_id)] = true; });
+          renderUlang();
+          if (!$("viewWaitlist").classList.contains("hidden")) muatWaitlist();
+        });
+      }
+      function renderUlang() {
+        if (!$("viewHome").classList.contains("hidden")) renderAlbum();
+        if (!$("viewAlbum").classList.contains("hidden")) renderFoto();
+        if (!$("viewExplore").classList.contains("hidden")) renderExplore();
+        if (!$("viewWaitlist").classList.contains("hidden")) renderWaitlist();
+        if ($("lightbox").classList.contains("open")) perbaruiLightbox();
+      }
+      function bukaWaitlist() {
+        if (!state.user) { bukaModalPengunjung("Masuk dulu untuk melihat Waitlist kamu."); return; }
+        state.albumAktif = null;
+        $("viewHome").classList.add("hidden");
+        $("viewAlbum").classList.add("hidden");
+        $("viewPilih").classList.add("hidden");
+        $("viewExplore").classList.add("hidden");
+        $("viewWaitlist").classList.remove("hidden");
+        setNavAktif("waitlist");
+        muatWaitlist();
+        window.scrollTo({ top: 0 });
+      }
+      function muatWaitlist() {
+        if (!state.user) { renderWaitlist(); return; }
+        var idAlbum = [], idFoto = [];
+        Object.keys(state.waitlist).forEach(function (k) {
+          if (!state.waitlist[k]) return;
+          var p = k.split(":");
+          if (p[0] === "album") idAlbum.push(p[1]); else if (p[0] === "foto") idFoto.push(p[1]);
+        });
+        if (!terkonfigurasi || !sb) {
+          state.waitlistAlbums = state.albums.filter(function (a) { return idAlbum.indexOf(a.id) >= 0; });
+          var semuaFoto = [];
+          Object.keys(CONTOH_FOTO).forEach(function (k) { (CONTOH_FOTO[k] || []).forEach(function (f) { semuaFoto.push(f); }); });
+          state.waitlistFotos = semuaFoto.filter(function (f) { return idFoto.indexOf(f.id) >= 0; });
+          renderWaitlist();
+          return;
+        }
+        var janjiAlbum = idAlbum.length
+          ? sb.from("album").select("id, judul, deskripsi, sampul_url, kategori, pemilik, dibuat_pada, foto(count)").in("id", idAlbum)
+          : Promise.resolve({ data: [] });
+        var janjiFoto = idFoto.length
+          ? sb.from("foto").select("id, album_id, url, nama, path_storage, tayang, dibuat_pada").in("id", idFoto)
+          : Promise.resolve({ data: [] });
+        Promise.all([janjiAlbum, janjiFoto]).then(function (hasil) {
+          state.waitlistAlbums = (hasil[0].data || []).map(function (a) {
+            return {
+              id: a.id, judul: a.judul, deskripsi: a.deskripsi || "",
+              sampul_url: a.sampul_url || "", dibuat_pada: a.dibuat_pada,
+              kategori: a.kategori || "Lainnya", pemilik: a.pemilik || "saputri", total_tayang: 0,
+              jumlah_foto: (a.foto && a.foto[0] && a.foto[0].count) || 0
+            };
+          });
+          state.waitlistFotos = hasil[1].data || [];
+          renderWaitlist();
+        });
+      }
+      function renderWaitlist() {
+        var gridAlbum = $("waitlistAlbumGrid");
+        var gridFoto = $("waitlistFotoGrid");
+        var albums = state.waitlistAlbums.filter(function (a) { return state.waitlist[kunciSuka("album", a.id)]; });
+        var fotos = state.waitlistFotos.filter(function (f) { return state.waitlist[kunciSuka("foto", f.id)]; });
+        var ada = albums.length + fotos.length;
+        $("waitlistEmpty").classList.toggle("hidden", ada > 0);
+        $("waitlistCountLabel").textContent = ada ? ada + " tersimpan" : "";
+        gridAlbum.innerHTML = albums.map(function (a) {
+          var sampul = a.sampul_url
+            ? '<img src="' + esc(a.sampul_url) + '" alt="Sampul album ' + esc(a.judul) + '" loading="lazy" />'
+            : '<div class="empty-cover">' + ikonFoto() + '<span>Belum ada foto</span></div>';
+          return '<div class="card">' +
+            '<button class="card" type="button" data-buka-album-wl="' + esc(a.id) + '" style="border:none; box-shadow:none; border-radius:0">' +
+              '<span class="cover">' + sampul + '<span class="badge kat">' + esc(a.kategori || "Lainnya") + '</span></span>' +
+              '<span class="card-body">' +
+                '<h3>' + esc(a.judul) + '</h3>' +
+                (a.deskripsi ? '<p>' + esc(a.deskripsi) + '</p>' : "") +
+                '<span class="card-meta">' +
+                  '<span>' + ikonGambarKecil() + a.jumlah_foto + ' foto</span>' +
+                  '<span>' + ikonKalender() + formatTanggal(a.dibuat_pada) + '</span>' +
+                '</span>' +
+              '</span>' +
+            '</button>' +
+            '<div class="card-actions">' + tombolSukaHtml("album", a.id) + tombolWaitlistHtml("album", a.id) + '</div></div>';
+        }).join("");
+        gridFoto.innerHTML = fotos.map(function (f, i) {
+          return '<div class="photo" role="button" tabindex="0" data-foto-waitlist="' + i + '">' +
+            '<span class="photo-views">' + ikonMata() + formatAngka(f.tayang || 0) + '</span>' +
+            '<span class="photo-aksi">' + tombolSukaHtml("foto", f.id, true) + tombolWaitlistHtml("foto", f.id, true) + '</span>' +
+            '<img src="' + esc(f.url) + '" alt="' + esc(f.nama || "Foto") + '" loading="lazy" /></div>';
+        }).join("");
+        gridAlbum.querySelectorAll("[data-buka-album-wl]").forEach(function (el) {
+          el.addEventListener("click", function () { bukaAlbum(el.getAttribute("data-buka-album-wl")); });
+        });
+        gridFoto.querySelectorAll("[data-foto-waitlist]").forEach(function (el) {
+          el.addEventListener("click", function (e) {
+            if (e.target.closest("[data-suka], [data-waitlist]")) return;
+            state.fotos = state.waitlistFotos.filter(function (f) { return state.waitlist[kunciSuka("foto", f.id)]; });
+            bukaLightbox(parseInt(el.getAttribute("data-foto-waitlist"), 10));
+          });
+          el.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              state.fotos = state.waitlistFotos.filter(function (f) { return state.waitlist[kunciSuka("foto", f.id)]; });
+              bukaLightbox(parseInt(el.getAttribute("data-foto-waitlist"), 10));
+            }
+          });
+        });
+        ikatTombolSukaWaitlist(gridAlbum);
+        ikatTombolSukaWaitlist(gridFoto);
+      }
+
+      /* ---------- Masuk / daftar pengunjung ---------- */
+      var modePengunjung = "masuk"; // "masuk" | "daftar"
+      function bukaModalPengunjung(pesan) {
+        if (!terkonfigurasi) { toast("Galeri belum terhubung ke Supabase."); return; }
+        if (pesan) $("pengunjungSub").textContent = pesan;
+        else $("pengunjungSub").textContent = "Masuk untuk menyukai dan menyimpan foto ke Waitlist kamu.";
+        $("msgPengunjung").textContent = "";
+        $("pengunjungModal").classList.add("open");
+      }
+      function aturModePengunjung(mode) {
+        modePengunjung = mode;
+        $("tabMasuk").classList.toggle("active", mode === "masuk");
+        $("tabDaftar").classList.toggle("active", mode === "daftar");
+        $("pengunjungTitle").textContent = mode === "daftar" ? "Daftar sebagai Pengunjung" : "Masuk sebagai Pengunjung";
+        $("btnPengunjungSubmit").textContent = mode === "daftar" ? "Daftar" : "Masuk";
+        $("inputSandiPengunjung").setAttribute("autocomplete", mode === "daftar" ? "new-password" : "current-password");
+        $("msgPengunjung").textContent = "";
+      }
+      function kirimPengunjung(email, kataSandi) {
+        var msg = $("msgPengunjung");
+        msg.textContent = modePengunjung === "daftar" ? "Mendaftarkan…" : "Memeriksa…"; msg.className = "form-msg";
+        var janji = modePengunjung === "daftar"
+          ? sb.auth.signUp({ email: email, password: kataSandi })
+          : sb.auth.signInWithPassword({ email: email, password: kataSandi });
+        janji.then(function (res) {
+          if (res.error) {
+            var pesan = res.error.message || "";
+            if (/email not confirmed/i.test(pesan)) {
+              msg.textContent = "Email kamu belum dikonfirmasi. Cek email kamu untuk konfirmasi, lalu masuk lagi.";
+            } else if (/already registered/i.test(pesan)) {
+              msg.textContent = "Email ini sudah terdaftar. Coba masuk lewat tab Masuk.";
+            } else if (modePengunjung === "masuk" && /invalid login credentials/i.test(pesan)) {
+              msg.textContent = "Gagal masuk: email atau kata sandi salah. Kalau kamu baru daftar, cek email kamu untuk konfirmasi dulu.";
+            } else {
+              msg.textContent = "Gagal: " + pesan;
+            }
+            msg.className = "form-msg err";
+            return;
+          }
+          if (modePengunjung === "daftar" && res.data && !res.data.session) {
+            msg.textContent = "Pendaftaran berhasil! Cek email kamu dan klik tautan konfirmasi sebelum masuk.";
+            msg.className = "form-msg ok";
+            return;
+          }
+          state.user = res.data.user;
+          $("pengunjungModal").classList.remove("open");
+          terapkanStatusLogin();
+          toast(modePengunjung === "daftar" ? "Selamat datang di Galeri S&A!" : "Selamat datang kembali!");
+        });
       }
 
       /* ============================================================
@@ -1199,16 +1590,26 @@
          PEMILIK — login, album, unggah, hapus
          ============================================================ */
       function terapkanStatusLogin() {
-        var masuk = !!state.user;
+        var masuk = !!state.user; // siapa pun yang masuk (pemilik ATAU pengunjung)
+        var pemilik = apakahPemilik(); // HANYA akun EMAIL_PEMILIK yang dapat fitur pemilik
         $("linkLoginFooter").classList.toggle("hidden", masuk);
+        $("btnMasuk").classList.toggle("hidden", masuk);
+        $("userChip").classList.toggle("hidden", !masuk);
+        $("navWaitlist").classList.toggle("hidden", !masuk);
+        if (masuk) $("userChip").textContent = state.user.email || "Pengunjung";
         $("btnLogout").classList.toggle("hidden", !masuk);
-        $("ownerPanel").classList.toggle("hidden", !masuk);
-        $("ownerBanner").classList.toggle("hidden", !masuk);
+        $("ownerPanel").classList.toggle("hidden", !pemilik);
+        $("ownerBanner").classList.toggle("hidden", !pemilik);
+        if (!masuk && !$("viewWaitlist").classList.contains("hidden")) tampilBeranda();
         if (state.albumAktif) {
-          $("uploadBox").classList.toggle("hidden", !(masuk && !state.albumAktif.contoh));
+          $("uploadBox").classList.toggle("hidden", !(pemilik && !state.albumAktif.contoh));
           renderFoto();
         }
         renderAlbum();
+        if (!$("viewExplore").classList.contains("hidden")) renderExplore();
+        if (!$("viewWaitlist").classList.contains("hidden")) renderWaitlist();
+        if ($("lightbox").classList.contains("open")) perbaruiLightbox();
+        muatSukaDanWaitlist();
       }
       function masukPemilik(email, kataSandi) {
         var msg = $("msgLogin");
@@ -1219,13 +1620,20 @@
             msg.className = "form-msg err";
             return;
           }
+          if (res.data.user.email !== EMAIL_PEMILIK) {
+            sb.auth.signOut();
+            state.user = null;
+            msg.textContent = "Akun ini bukan akun pemilik galeri. Pengunjung bisa masuk lewat tombol Masuk di atas.";
+            msg.className = "form-msg err";
+            return;
+          }
           state.user = res.data.user;
           $("loginModal").classList.remove("open");
           terapkanStatusLogin();
           toast("Selamat datang kembali, Pemilik.");
         });
       }
-      function keluarPemilik() {
+      function keluarAkun() {
         sb.auth.signOut().then(function () {
           state.user = null;
           terapkanStatusLogin();
@@ -1234,6 +1642,7 @@
       }
       function buatAlbumBaru(judul, deskripsi, kategori) {
         var msg = $("msgAlbumBaru");
+        if (!apakahPemilik()) { msg.textContent = "Hanya pemilik yang bisa membuat album."; msg.className = "form-msg err"; return; }
         msg.textContent = "Membuat album…"; msg.className = "form-msg";
         sb.from("album").insert({ judul: judul, deskripsi: deskripsi, kategori: kategori, pemilik: state.galeri || "saputri" }).select().single()
           .then(function (res) {
@@ -1249,6 +1658,7 @@
         var album = state.albumAktif;
         var berkas = $("inputUpload").files;
         var msg = $("msgUpload");
+        if (!apakahPemilik()) { msg.textContent = "Hanya pemilik yang bisa mengunggah foto."; msg.className = "form-msg err"; return; }
         if (!album || album.contoh) return;
         if (!berkas || !berkas.length) { msg.textContent = "Pilih foto terlebih dahulu."; msg.className = "form-msg err"; return; }
         msg.textContent = "Mengunggah 0/" + berkas.length + " foto…"; msg.className = "form-msg";
@@ -1289,6 +1699,7 @@
         });
       }
       function hapusFoto(idFoto) {
+        if (!apakahPemilik()) return;
         var foto = state.fotos.find(function (f) { return f.id === idFoto; });
         if (!foto) return;
         if (!window.confirm) { /* confirm tidak tersedia di iframe tertentu: lanjutkan tanpa dialog */ }
@@ -1313,6 +1724,7 @@
         });
       }
       function hapusAlbum(idAlbum) {
+        if (!apakahPemilik()) return;
         var album = state.albums.find(function (a) { return a.id === idAlbum; });
         if (!album) return;
         sb.from("foto").select("path_storage").eq("album_id", idAlbum).then(function (res) {
@@ -1331,6 +1743,7 @@
       function simpanEditAlbum() {
         var album = state.albumAktif;
         var msg = $("msgEdit");
+        if (!apakahPemilik()) { msg.textContent = "Hanya pemilik yang bisa mengubah album."; msg.className = "form-msg err"; return; }
         if (!album) return;
         var judul = $("inputEditJudul").value.trim();
         var deskripsi = $("inputEditDeskripsi").value.trim();
@@ -1363,6 +1776,7 @@
         $("inputCari").addEventListener("input", function () {
           state.filter.cari = $("inputCari").value;
           if (!$("viewExplore").classList.contains("hidden")) { renderExplore(); return; }
+          if (!$("viewWaitlist").classList.contains("hidden")) { return; }
           if (!$("viewAlbum").classList.contains("hidden")) { kembaliKeGaleri(); return; }
           if (!$("viewPilih").classList.contains("hidden")) { bukaExplore(); return; }
           renderDaftar();
@@ -1418,7 +1832,27 @@
           e.preventDefault();
           masukPemilik($("inputEmail").value.trim(), $("inputPassword").value);
         });
-        $("btnLogout").addEventListener("click", keluarPemilik);
+        $("btnLogout").addEventListener("click", keluarAkun);
+
+        /* Pengunjung: masuk/daftar, waitlist, suka di lightbox */
+        $("btnMasuk").addEventListener("click", function () { bukaModalPengunjung(); });
+        $("navWaitlist").addEventListener("click", bukaWaitlist);
+        $("tabMasuk").addEventListener("click", function () { aturModePengunjung("masuk"); });
+        $("tabDaftar").addEventListener("click", function () { aturModePengunjung("daftar"); });
+        $("btnPengunjungCancel").addEventListener("click", function () { $("pengunjungModal").classList.remove("open"); });
+        $("pengunjungModal").addEventListener("click", function (e) { if (e.target === $("pengunjungModal")) $("pengunjungModal").classList.remove("open"); });
+        $("formPengunjung").addEventListener("submit", function (e) {
+          e.preventDefault();
+          kirimPengunjung($("inputEmailPengunjung").value.trim(), $("inputSandiPengunjung").value);
+        });
+        $("lbSuka").addEventListener("click", function () {
+          var f = state.fotos[state.lbIndex];
+          if (f) alihSuka("foto", f.id);
+        });
+        $("lbWaitlist").addEventListener("click", function () {
+          var f = state.fotos[state.lbIndex];
+          if (f) alihWaitlist("foto", f.id);
+        });
 
         $("formAlbumBaru").addEventListener("submit", function (e) {
           e.preventDefault();
@@ -1427,6 +1861,7 @@
         $("btnUpload").addEventListener("click", unggahFoto);
         $("btnEditAlbum").addEventListener("click", function () {
           if (!state.albumAktif) return;
+          if (!apakahPemilik()) return;
           $("inputEditJudul").value = state.albumAktif.judul;
           $("inputEditDeskripsi").value = state.albumAktif.deskripsi || "";
           $("inputEditKategori").value = state.albumAktif.kategori || "Lainnya";
