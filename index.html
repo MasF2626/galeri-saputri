@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
-    <title>Galeri Saputri</title>
+    <title>Galeri Foto</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -147,6 +147,16 @@
       .card-meta span { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
       .card-meta svg { width: 15px; height: 15px; }
       .card-actions { display: flex; gap: 0.5rem; padding: 0 1rem 1rem; flex-wrap: wrap; }
+
+      /* ---------- Pilih galeri (beranda) ---------- */
+      .pilih-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 1.2rem; }
+      @media (min-width: 720px) { .pilih-grid { grid-template-columns: 1fr 1fr; } }
+      .pilih-card .cover img { aspect-ratio: 4 / 3; object-fit: cover; }
+      .pilih-cover-kosong {
+        aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 0.3rem; background: var(--bg-soft); color: var(--muted); font-weight: 700;
+      }
+      .pilih-cover-kosong b { font-size: 3rem; line-height: 1; color: var(--accent); }
 
       /* ---------- Toolbar: cari, kategori, urutan ---------- */
       .toolbar { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin: 0 0 1rem; }
@@ -323,7 +333,7 @@
       <div class="topbar-in">
         <a class="brand" href="#" id="brandHome">
           <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="14" rx="2.5"/><circle cx="12" cy="13" r="3.6"/><path d="M8.5 6l1.4-2.2h4.2L15.5 6"/></svg>
-          Galeri Saputri
+          Galeri Foto
         </a>
         <button class="nav-pill active" id="navHome" type="button">Home</button>
         <button class="nav-pill" id="navExplore" type="button">Explore</button>
@@ -337,11 +347,11 @@
     </header>
 
     <main class="wrap">
-      <!-- ===================== BERANDA ===================== -->
-      <section id="viewHome">
+      <!-- ===================== BERANDA (PILIH GALERI) ===================== -->
+      <section id="viewPilih">
         <div class="hero">
-          <h1>Koleksi foto, terbuka untuk semua.</h1>
-          <p>Jelajahi album di bawah ini, buka foto untuk melihatnya dalam ukuran penuh, atau unduh satu album utuh sebagai file ZIP. Tanpa perlu akun — cukup buka dan nikmati.</p>
+          <h1>Galeri Foto</h1>
+          <p>Ini adalah galeri foto kakak adik Saputri dan Adinda. Pilih galeri yang mau kamu lihat.</p>
           <div class="stats" aria-label="Statistik galeri">
             <div class="stat"><b id="statPengunjung">–</b><span>pengunjung</span></div>
             <div class="stat"><b id="statUnduhan">–</b><span>unduhan album (ZIP)</span></div>
@@ -356,11 +366,24 @@
             <b>Anda masuk sebagai pemilik.</b> Anda dapat membuat album, mengunggah, mengubah, dan menghapus foto. Pengunjung biasa tidak melihat tombol-tombol ini.
           </div>
         </div>
+        <div class="pilih-grid" id="pilihGrid"></div>
+      </section>
+
+      <!-- ===================== GALERI ORANG ===================== -->
+      <section id="viewHome" class="hidden">
+        <div class="album-head">
+          <button class="btn small" id="btnBackKePilih" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            Pilih Galeri
+          </button>
+          <h2 id="galeriTitle">Galeri Saputri</h2>
+          <p id="galeriDesc">Album foto Saputri.</p>
+        </div>
 
         <!-- Panel pemilik: buat album -->
         <div class="owner-panel hidden" id="ownerPanel">
           <h3>Buat Album Baru</h3>
-          <p>Album langsung tampil di halaman utama begitu dibuat. Setelah itu buka albumnya untuk mengunggah foto.</p>
+          <p>Album baru ini masuk ke <b id="ownerPanelNama">galeri Saputri</b>. Setelah dibuat, buka albumnya untuk mengunggah foto.</p>
           <form id="formAlbumBaru">
             <div class="owner-grid">
               <div class="field" style="margin:0">
@@ -440,7 +463,7 @@
         <div class="album-head">
           <button class="btn small" id="btnBack" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-            Semua Album
+            Kembali ke Galeri
           </button>
           <h2 id="albumTitle">Album</h2>
           <p id="albumMeta"></p>
@@ -479,7 +502,7 @@
           <div class="spacer"></div>
           <span style="color:var(--muted); font-size:0.88rem" id="exploreCountLabel"></span>
         </div>
-        <p style="color:var(--muted); margin:0 0 1rem">Semua foto dari semua album, terbaru dulu. Klik foto untuk melihatnya dalam ukuran penuh.</p>
+        <p style="color:var(--muted); margin:0 0 1rem" id="exploreSub">Semua foto dari semua album, terbaru dulu. Klik foto untuk melihatnya dalam ukuran penuh.</p>
         <div class="photo-grid" id="exploreGrid"></div>
         <div class="empty-state hidden" id="exploreEmpty">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-4.5-4.5a1.5 1.5 0 0 0-2 0L7 19"/></svg>
@@ -493,7 +516,7 @@
 
     <footer>
       <div class="foot-in">
-        <span>Galeri Saputri — album foto publik.</span>
+        <span>Galeri Foto — album foto publik.</span>
         <span>Foto tersimpan di Supabase · Website dihosting di Netlify</span>
       </div>
     </footer>
@@ -556,6 +579,13 @@
           <div class="field">
             <label for="inputEditKategori">Kategori</label>
             <select id="inputEditKategori"></select>
+          </div>
+          <div class="field">
+            <label for="inputEditPemilik">Galeri</label>
+            <select id="inputEditPemilik">
+              <option value="saputri">Galeri Saputri</option>
+              <option value="adinda">Galeri Adinda</option>
+            </select>
           </div>
           <div class="form-row">
             <button class="btn primary" type="submit" style="flex:1">Simpan Perubahan</button>
@@ -635,6 +665,8 @@
       var state = {
         albums: [],
         albumAktif: null,
+        galeri: null,
+        albumsDimuat: false,
         fotos: [],
         user: null,
         lbIndex: 0,
@@ -732,7 +764,7 @@
           return;
         }
         sb.from("album")
-          .select("id, judul, deskripsi, sampul_url, kategori, dibuat_pada, foto(count)")
+          .select("id, judul, deskripsi, sampul_url, kategori, pemilik, dibuat_pada, foto(count)")
           .order("dibuat_pada", { ascending: false })
           .then(function (res) {
             if (res.error) { toast("Gagal memuat album: " + res.error.message); return; }
@@ -740,10 +772,11 @@
               return {
                 id: a.id, judul: a.judul, deskripsi: a.deskripsi || "",
                 sampul_url: a.sampul_url || "", dibuat_pada: a.dibuat_pada,
-                kategori: a.kategori || "Lainnya", total_tayang: 0,
+                kategori: a.kategori || "Lainnya", pemilik: a.pemilik || "saputri", total_tayang: 0,
                 jumlah_foto: (a.foto && a.foto[0] && a.foto[0].count) || 0
               };
             });
+            state.albumsDimuat = true;
             var totalFoto = state.albums.reduce(function (s, a) { return s + a.jumlah_foto; }, 0);
             $("statAlbum").textContent = formatAngka(state.albums.length);
             $("statFoto").textContent = formatAngka(totalFoto);
@@ -766,7 +799,7 @@
       }
       function bangunChipKategori() {
         var ada = KATEGORI.slice();
-        state.albums.forEach(function (a) {
+        (state.galeri ? albumMilik(state.galeri) : state.albums).forEach(function (a) {
           var k = a.kategori || "Lainnya";
           if (ada.indexOf(k) < 0) ada.push(k);
         });
@@ -785,6 +818,7 @@
       function albumTampil() {
         var q = state.filter.cari.trim().toLowerCase();
         var hasil = state.albums.filter(function (a) {
+          if (state.galeri && (a.pemilik || "saputri") !== state.galeri) return false;
           if (state.filter.kategori !== "Semua" && (a.kategori || "Lainnya") !== state.filter.kategori) return false;
           if (!q) return true;
           var teks = (a.judul + " " + (a.deskripsi || "") + " " + (a.kategori || "")).toLowerCase();
@@ -801,16 +835,18 @@
       function renderAlbum() {
         bangunChipKategori();
         renderDaftar();
+        renderPilih();
       }
       function renderDaftar() {
         var grid = $("albumGrid");
         var tampil = albumTampil();
+        var semua = state.galeri ? albumMilik(state.galeri) : state.albums;
         var menyaring = state.filter.cari.trim() !== "" || state.filter.kategori !== "Semua";
-        $("albumCountLabel").textContent = state.albums.length
-          ? (menyaring ? tampil.length + " dari " + state.albums.length + " album" : state.albums.length + " album")
+        $("albumCountLabel").textContent = semua.length
+          ? (menyaring ? tampil.length + " dari " + semua.length + " album" : semua.length + " album")
           : "";
-        $("albumEmpty").classList.toggle("hidden", state.albums.length > 0);
-        $("hasilKosong").classList.toggle("hidden", !(state.albums.length > 0 && tampil.length === 0));
+        $("albumEmpty").classList.toggle("hidden", semua.length > 0);
+        $("hasilKosong").classList.toggle("hidden", !(semua.length > 0 && tampil.length === 0));
         grid.innerHTML = tampil.map(function (a) {
           var sampul = a.sampul_url
             ? '<img src="' + esc(a.sampul_url) + '" alt="Sampul album ' + esc(a.judul) + '" loading="lazy" />'
@@ -846,16 +882,79 @@
         $("navHome").classList.toggle("active", nama === "home");
         $("navExplore").classList.toggle("active", nama === "explore");
       }
+      var ORANG = {
+        saputri: { nama: "Saputri", judul: "Galeri Saputri", desc: "Album foto Saputri." },
+        adinda: { nama: "Adinda", judul: "Galeri Adinda", desc: "Album foto Adinda." }
+      };
+      function albumMilik(p) {
+        return state.albums.filter(function (a) { return (a.pemilik || "saputri") === p; });
+      }
+      function tampilBeranda() {
+        state.galeri = null;
+        state.albumAktif = null;
+        $("viewHome").classList.add("hidden");
+        $("viewAlbum").classList.add("hidden");
+        $("viewExplore").classList.add("hidden");
+        $("viewPilih").classList.remove("hidden");
+        setNavAktif("");
+        renderPilih();
+        window.scrollTo({ top: 0 });
+      }
+      function renderPilih() {
+        var grid = $("pilihGrid");
+        grid.innerHTML = ["saputri", "adinda"].map(function (p) {
+          var o = ORANG[p];
+          var milik = albumMilik(p);
+          var totalFoto = milik.reduce(function (s, a) { return s + (a.jumlah_foto || 0); }, 0);
+          var dgnSampul = null;
+          milik.forEach(function (a) { if (!dgnSampul && a.sampul_url) dgnSampul = a; });
+          var sampul = dgnSampul
+            ? '<img src="' + esc(dgnSampul.sampul_url) + '" alt="Sampul galeri ' + esc(o.nama) + '" loading="lazy" />'
+            : '<div class="pilih-cover-kosong"><b>' + esc(o.nama.charAt(0)) + '</b><span>Belum ada foto</span></div>';
+          return '<button class="card pilih-card" type="button" data-buka-galeri="' + p + '">' +
+            '<span class="cover">' + sampul + '</span>' +
+            '<span class="card-body">' +
+              '<h3>' + esc(o.judul) + '</h3>' +
+              '<p>' + esc(o.desc) + '</p>' +
+              '<span class="card-meta"><span>' + ikonGambarKecil() + milik.length + ' album</span>' +
+              '<span>' + ikonMata() + formatAngka(totalFoto) + ' foto</span></span>' +
+            '</span></button>';
+        }).join("");
+        grid.querySelectorAll("[data-buka-galeri]").forEach(function (el) {
+          el.addEventListener("click", function () { bukaGaleri(el.getAttribute("data-buka-galeri")); });
+        });
+      }
+      function bukaGaleri(p) {
+        state.galeri = p;
+        state.albumAktif = null;
+        $("viewPilih").classList.add("hidden");
+        $("viewAlbum").classList.add("hidden");
+        $("viewExplore").classList.add("hidden");
+        $("viewHome").classList.remove("hidden");
+        setNavAktif("home");
+        $("galeriTitle").textContent = ORANG[p].judul;
+        $("galeriDesc").textContent = ORANG[p].desc;
+        $("ownerPanelNama").textContent = "galeri " + ORANG[p].nama;
+        renderAlbum();
+        window.scrollTo({ top: 0 });
+      }
+      function kembaliKeGaleri() {
+        if (state.galeri) { bukaGaleri(state.galeri); return; }
+        tampilBeranda();
+      }
       function bukaAlbum(id) {
         var album = state.albums.find(function (a) { return a.id === id; });
         if (!album) return;
         state.albumAktif = album;
         $("viewHome").classList.add("hidden");
         $("viewExplore").classList.add("hidden");
+        $("viewPilih").classList.add("hidden");
         $("viewAlbum").classList.remove("hidden");
         setNavAktif("home");
         $("albumTitle").textContent = album.judul;
+        var namaPemilik = (ORANG[album.pemilik || "saputri"] || ORANG.saputri).nama;
         $("albumMeta").textContent =
+          "Galeri " + namaPemilik + " · " +
           (album.deskripsi ? album.deskripsi + " · " : "") +
           "Kategori " + (album.kategori || "Lainnya") + " · " +
           album.jumlah_foto + " foto · " + formatAngka(album.total_tayang || 0) + " kali dilihat · dibuat " + formatTanggal(album.dibuat_pada);
@@ -907,13 +1006,8 @@
         });
       }
       function kembaliKeBeranda() {
-        $("viewAlbum").classList.add("hidden");
-        $("viewExplore").classList.add("hidden");
-        $("viewHome").classList.remove("hidden");
-        state.albumAktif = null;
-        setNavAktif("home");
+        tampilBeranda();
         muatAlbum();
-        window.scrollTo({ top: 0 });
       }
 
       /* ============================================================
@@ -923,8 +1017,12 @@
         state.albumAktif = null;
         $("viewHome").classList.add("hidden");
         $("viewAlbum").classList.add("hidden");
+        $("viewPilih").classList.add("hidden");
         $("viewExplore").classList.remove("hidden");
         setNavAktif("explore");
+        $("exploreSub").textContent = state.galeri
+          ? "Semua foto dari " + ORANG[state.galeri].judul + ", terbaru dulu. Klik foto untuk melihatnya dalam ukuran penuh."
+          : "Semua foto dari semua album, terbaru dulu. Klik foto untuk melihatnya dalam ukuran penuh.";
         muatExplore();
         window.scrollTo({ top: 0 });
       }
@@ -939,6 +1037,21 @@
           renderExplore();
           return;
         }
+        if (state.galeri) {
+          sb.from("album").select("id").eq("pemilik", state.galeri).then(function (ra) {
+            if (ra.error) { toast("Gagal memuat Explore: " + ra.error.message); return; }
+            var ids = (ra.data || []).map(function (a) { return a.id; });
+            if (!ids.length) { state.fotos = []; renderExplore(); return; }
+            sb.from("foto").select("id, album_id, url, nama, path_storage, tayang, dibuat_pada")
+              .in("album_id", ids).order("dibuat_pada", { ascending: false }).limit(60)
+              .then(function (res) {
+                if (res.error) { toast("Gagal memuat Explore: " + res.error.message); return; }
+                state.fotos = res.data || [];
+                renderExplore();
+              });
+          });
+          return;
+        }
         sb.from("foto").select("id, album_id, url, nama, path_storage, tayang, dibuat_pada")
           .order("dibuat_pada", { ascending: false }).limit(60)
           .then(function (res) {
@@ -949,9 +1062,14 @@
       }
       function renderExplore() {
         var grid = $("exploreGrid");
-        $("exploreEmpty").classList.toggle("hidden", state.fotos.length > 0);
-        $("exploreCountLabel").textContent = state.fotos.length ? state.fotos.length + " foto" : "";
-        grid.innerHTML = state.fotos.map(function (f, i) {
+        var q = (state.filter.cari || "").trim().toLowerCase();
+        var tampil = q
+          ? state.fotos.filter(function (f) { return (f.nama || "").toLowerCase().indexOf(q) >= 0; })
+          : state.fotos;
+        $("exploreEmpty").classList.toggle("hidden", tampil.length > 0);
+        $("exploreCountLabel").textContent = tampil.length ? tampil.length + " foto" : "";
+        grid.innerHTML = tampil.map(function (f) {
+          var i = state.fotos.indexOf(f);
           var chipTayang = '<span class="photo-views">' + ikonMata() + formatAngka(f.tayang || 0) + "</span>";
           return '<div class="photo" role="button" tabindex="0" data-foto-explore="' + i + '">' + chipTayang +
             '<img src="' + esc(f.url) + '" alt="' + esc(f.nama || "Foto") + '" loading="lazy" /></div>';
@@ -1115,7 +1233,7 @@
       function buatAlbumBaru(judul, deskripsi, kategori) {
         var msg = $("msgAlbumBaru");
         msg.textContent = "Membuat album…"; msg.className = "form-msg";
-        sb.from("album").insert({ judul: judul, deskripsi: deskripsi, kategori: kategori }).select().single()
+        sb.from("album").insert({ judul: judul, deskripsi: deskripsi, kategori: kategori, pemilik: state.galeri || "saputri" }).select().single()
           .then(function (res) {
             if (res.error) { msg.textContent = "Gagal: " + res.error.message; msg.className = "form-msg err"; return; }
             msg.textContent = "Album \"" + judul + "\" berhasil dibuat. Klik kartunya untuk mengunggah foto.";
@@ -1204,7 +1322,7 @@
         }).then(function (res) {
           if (res && res.error) { toast("Gagal menghapus album: " + res.error.message); return; }
           toast("Album \"" + album.judul + "\" dihapus.");
-          if (state.albumAktif && state.albumAktif.id === idAlbum) kembaliKeBeranda();
+          if (state.albumAktif && state.albumAktif.id === idAlbum) kembaliKeGaleri();
           else muatAlbum();
         });
       }
@@ -1215,11 +1333,12 @@
         var judul = $("inputEditJudul").value.trim();
         var deskripsi = $("inputEditDeskripsi").value.trim();
         var kategori = $("inputEditKategori").value;
+        var pemilik = $("inputEditPemilik").value;
         if (!judul) { msg.textContent = "Judul tidak boleh kosong."; msg.className = "form-msg err"; return; }
-        sb.from("album").update({ judul: judul, deskripsi: deskripsi, kategori: kategori }).eq("id", album.id)
+        sb.from("album").update({ judul: judul, deskripsi: deskripsi, kategori: kategori, pemilik: pemilik }).eq("id", album.id)
           .then(function (res) {
             if (res.error) { msg.textContent = "Gagal: " + res.error.message; msg.className = "form-msg err"; return; }
-            album.judul = judul; album.deskripsi = deskripsi; album.kategori = kategori;
+            album.judul = judul; album.deskripsi = deskripsi; album.kategori = kategori; album.pemilik = pemilik;
             $("albumTitle").textContent = judul;
             $("editModal").classList.remove("open");
             toast("Album diperbarui.");
@@ -1240,8 +1359,10 @@
         isiOpsiKategori($("inputKategoriAlbum"));
         isiOpsiKategori($("inputEditKategori"));
         $("inputCari").addEventListener("input", function () {
-          if (!$("viewExplore").classList.contains("hidden")) kembaliKeBeranda();
           state.filter.cari = $("inputCari").value;
+          if (!$("viewExplore").classList.contains("hidden")) { renderExplore(); return; }
+          if (!$("viewAlbum").classList.contains("hidden")) { kembaliKeGaleri(); return; }
+          if (!$("viewPilih").classList.contains("hidden")) { bukaExplore(); return; }
           renderDaftar();
         });
         $("selectUrutan").addEventListener("change", function () {
@@ -1259,7 +1380,8 @@
         $("brandHome").addEventListener("click", function (e) { e.preventDefault(); kembaliKeBeranda(); });
         $("navHome").addEventListener("click", kembaliKeBeranda);
         $("navExplore").addEventListener("click", bukaExplore);
-        $("btnBack").addEventListener("click", kembaliKeBeranda);
+        $("btnBack").addEventListener("click", kembaliKeGaleri);
+        $("btnBackKePilih").addEventListener("click", tampilBeranda);
         $("btnZip").addEventListener("click", unduhZip);
 
         $("lbClose").addEventListener("click", tutupLightbox);
@@ -1306,6 +1428,7 @@
           $("inputEditJudul").value = state.albumAktif.judul;
           $("inputEditDeskripsi").value = state.albumAktif.deskripsi || "";
           $("inputEditKategori").value = state.albumAktif.kategori || "Lainnya";
+          $("inputEditPemilik").value = state.albumAktif.pemilik || "saputri";
           $("msgEdit").textContent = "";
           $("editModal").classList.add("open");
         });
@@ -1329,6 +1452,7 @@
         muatStatistik();
         catatKunjungan();
         muatAlbum();
+        tampilBeranda();
       }
       document.addEventListener("DOMContentLoaded", init);
     </script>
