@@ -1048,13 +1048,19 @@ $$;</div>
             ? '<span class="photo-del"><button class="icon-btn danger" type="button" data-hapus-foto="' + esc(f.id) + '" aria-label="Hapus foto ' + esc(f.nama || "") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0l-.8 12a2 2 0 0 1-2 1.9H8.8a2 2 0 0 1-2-1.9L6 7"/></svg></button></span>'
             : "";
           var chipTayang = '<span class="photo-views" data-tayang-chip="' + i + '">' + ikonMata() + formatAngka(f.tayang || 0) + "</span>";
-          return '<button class="photo" type="button" data-foto="' + i + '">' + tombolHapus + chipTayang +
-            '<img src="' + esc(f.url) + '" alt="' + esc(f.nama || "Foto") + '" loading="lazy" /></button>';
+          return '<div class="photo" role="button" tabindex="0" data-foto="' + i + '">' + tombolHapus + chipTayang +
+            '<img src="' + esc(f.url) + '" alt="' + esc(f.nama || "Foto") + '" loading="lazy" /></div>';
         }).join("");
         grid.querySelectorAll("[data-foto]").forEach(function (el) {
           el.addEventListener("click", function (e) {
             if (e.target.closest("[data-hapus-foto]")) return;
             bukaLightbox(parseInt(el.getAttribute("data-foto"), 10));
+          });
+          el.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              bukaLightbox(parseInt(el.getAttribute("data-foto"), 10));
+            }
           });
         });
         grid.querySelectorAll("[data-hapus-foto]").forEach(function (el) {
