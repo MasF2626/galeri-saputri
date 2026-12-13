@@ -143,8 +143,8 @@
       .card-body { padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.25rem; flex: 1; }
       .card-body h3 { margin: 0; font-size: 1.05rem; letter-spacing: -0.01em; }
       .card-body p { margin: 0; color: var(--muted); font-size: 0.88rem; }
-      .card-meta { margin-top: auto; padding-top: 0.55rem; display: flex; gap: 1rem; color: var(--muted); font-size: 0.83rem; font-weight: 600; }
-      .card-meta span { display: inline-flex; align-items: center; gap: 0.35rem; }
+      .card-meta { margin-top: auto; padding-top: 0.55rem; display: flex; gap: 0.5rem 1rem; flex-wrap: wrap; color: var(--muted); font-size: 0.83rem; font-weight: 600; }
+      .card-meta span { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
       .card-meta svg { width: 15px; height: 15px; }
       .card-actions { display: flex; gap: 0.5rem; padding: 0 1rem 1rem; flex-wrap: wrap; }
 
@@ -940,7 +940,7 @@ $$;</div>
           });
       }
       function bangunChipKategori() {
-        var ada = [];
+        var ada = KATEGORI.slice();
         state.albums.forEach(function (a) {
           var k = a.kategori || "Lainnya";
           if (ada.indexOf(k) < 0) ada.push(k);
