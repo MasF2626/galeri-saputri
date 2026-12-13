@@ -120,7 +120,7 @@
       .grid { columns: 2; column-gap: 1rem; display: block; }
       @media (min-width: 720px) { .grid { columns: 3; } }
       @media (min-width: 1100px) { .grid { columns: 4; } }
-      .grid > .card { break-inside: avoid; margin-bottom: 1rem; display: inline-block; width: 100%; }
+      .grid > .card { break-inside: avoid; margin-bottom: 1rem; display: block; width: 100%; }
       .card {
         background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
         overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
@@ -348,9 +348,9 @@
             <div class="stat"><b id="statAlbum">–</b><span>album</span></div>
             <div class="stat"><b id="statFoto">–</b><span>foto</span></div>
           </div>
-          <p class="stat-note">Angka pengunjung dihitung hemat agar tidak membengkak — <a href="#cara-hitung">baca cara penghitungannya</a>.</p>
+          <p class="stat-note">Angka pengunjung dihitung hemat agar tidak membengkak.</p>
           <div class="banner warn hidden" id="demoBanner">
-            <b>Mode contoh:</b> galeri ini belum terhubung ke penyimpanan online (Supabase), jadi isi yang tampil adalah contoh tampilan. Pemilik: ikuti <a href="#panduan">panduan penyiapan di bawah</a> untuk menghubungkannya — gratis, sekitar 15 menit.
+            <b>Mode contoh:</b> galeri ini belum terhubung ke penyimpanan online (Supabase), jadi isi yang tampil adalah contoh tampilan.
           </div>
           <div class="banner hidden" id="ownerBanner">
             <b>Anda masuk sebagai pemilik.</b> Anda dapat membuat album, mengunggah, mengubah, dan menghapus foto. Pengunjung biasa tidak melihat tombol-tombol ini.
@@ -489,187 +489,12 @@
       </section>
 
       <!-- ===================== PANDUAN ===================== -->
-      <section class="guide" id="panduan">
-        <div class="section-head">
-          <h2>Panduan Pemilik</h2>
-        </div>
-
-        <div class="guide-card">
-          <h3>Layanan yang dipakai — fungsi &amp; batas paket gratisnya</h3>
-          <p>Galeri ini memakai dua layanan gratis. Keduanya tanpa kartu kredit. Tidak ada kata sandi atau kunci rahasia yang disimpan di kode website — yang dipakai di kode hanyalah <b>kunci publik (anon key)</b> Supabase, yang memang dirancang aman untuk ditampilkan di website; keamanan data diatur oleh aturan akses (RLS) di Supabase, dan login pemilik memakai email + kata sandi yang hanya Anda yang tahu.</p>
-          <div class="svc-wrap">
-            <table class="svc-table">
-              <thead><tr><th>Layanan</th><th>Fungsi</th><th>Batas paket gratis</th></tr></thead>
-              <tbody>
-                <tr>
-                  <td><b>Supabase</b></td>
-                  <td>Menyimpan foto (Storage), data album &amp; penghitung (Database), dan login pemilik (Auth). Semua pengunjung melihat isi yang sama karena datanya tersimpan online di sini, bukan di browser masing-masing.</td>
-                  <td>Penyimpanan berkas 1 GB, ukuran unggahan maks. 50 MB/berkas, basis data 500 MB. Proyek yang tidak aktif 7 hari akan dijeda otomatis — bisa diaktifkan lagi gratis dari dasbor (data tidak hilang).</td>
-                </tr>
-                <tr>
-                  <td><b>Netlify</b></td>
-                  <td>Hosting file website (<code>index.html</code>) agar punya alamat internet publik yang bisa dibuka siapa saja.</td>
-                  <td>Bandwidth 100 GB/bulan dan 300 menit build/bulan — lebih dari cukup untuk galeri foto pribadi.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="guide-card" id="cara-hitung">
-          <h3>Cara penghitungan pengunjung &amp; unduhan</h3>
-          <ul>
-            <li><b>Pengunjung:</b> dihitung <b>satu kali per sesi browser</b>. Membuka ulang halaman atau me-refresh di tab yang sama <b>tidak</b> menambah angka. Angka baru bertambah bila pengunjung datang lagi dalam sesi baru (tab/browser ditutup lalu dibuka kembali, atau memakai perangkat lain). Tujuannya agar angka tidak membengkak hanya karena seseorang membuka-buka halaman yang sama.</li>
-            <li><b>Unduhan album:</b> dihitung <b>satu kali setiap file ZIP album selesai dibuat dan mulai diunduh</b>. Mengunduh foto satuan dari tampilan penuh tidak dihitung sebagai unduhan album.</li>
-            <li><b>Jumlah tayang per foto:</b> setiap foto punya angka tayang sendiri, tampil sebagai lencana kecil di pojok thumbnail dan di tampilan foto penuh. Angka bertambah <b>satu kali setiap foto dibuka dalam ukuran penuh</b> (termasuk saat berpindah foto dengan tombol panah di tampilan penuh). Angka ini tersimpan di kolom <code>tayang</code> pada tabel <code>foto</code>, dan jumlah tayang semua foto dalam satu album menentukan urutan <b>Terpopuler</b> di halaman utama.</li>
-            <li>Kedua angka disimpan di Supabase (tabel <code>statistik</code>), jadi semua pengunjung melihat angka yang sama, dan angka tidak hilang saat halaman ditutup.</li>
-          </ul>
-        </div>
-
-        <div class="guide-card">
-          <h3>Langkah 1 — Siapkan Supabase (sekitar 10 menit)</h3>
-          <ol>
-            <li>Buka <b>supabase.com</b>, klik <b>Start your project</b>, lalu masuk dengan akun GitHub atau email.</li>
-            <li>Klik <b>New project</b>. Isi nama proyek (mis. <code>galeri-saputri</code>), buat kata sandi basis data (catat di tempat aman — ini bukan kata sandi login website), pilih region <b>Southeast Asia (Singapore)</b>, lalu klik <b>Create new project</b>. Tunggu ±2 menit sampai proyek siap.</li>
-            <li>Di menu kiri, buka <b>SQL Editor</b>, klik <b>New query</b>, tempel seluruh skrip di bawah ini, lalu klik <b>Run</b>. Skrip ini membuat tabel album, foto, statistik, fungsi penghitung, aturan akses (pengunjung hanya bisa membaca; hanya pemilik yang masuk yang bisa mengubah), dan tempat penyimpanan foto publik bernama <code>foto-album</code>.</li>
-          </ol>
-          <div class="sql-box" id="sqlBox">-- ===== Galeri Saputri: skrip penyiapan Supabase =====
--- Jalankan SEKALI di SQL Editor Supabase.
-
-create table if not exists public.album (
-  id uuid primary key default gen_random_uuid(),
-  judul text not null,
-  deskripsi text default '',
-  sampul_url text default '',
-  kategori text not null default 'Lainnya',
-  dibuat_pada timestamptz not null default now()
-);
-
-create table if not exists public.foto (
-  id uuid primary key default gen_random_uuid(),
-  album_id uuid not null references public.album(id) on delete cascade,
-  url text not null,
-  nama text default '',
-  path_storage text default '',
-  tayang bigint not null default 0,
-  dibuat_pada timestamptz not null default now()
-);
-
-create table if not exists public.statistik (
-  id int primary key check (id = 1),
-  pengunjung bigint not null default 0,
-  unduhan bigint not null default 0
-);
-insert into public.statistik (id, pengunjung, unduhan)
-values (1, 0, 0) on conflict (id) do nothing;
-
--- Penghitung: pengunjung &amp; unduhan album
-create or replace function public.tambah_pengunjung()
-returns bigint language sql security definer set search_path = public as $$
-  update public.statistik set pengunjung = pengunjung + 1 where id = 1
-  returning pengunjung;
-$$;
-create or replace function public.tambah_unduhan()
-returns bigint language sql security definer set search_path = public as $$
-  update public.statistik set unduhan = unduhan + 1 where id = 1
-  returning unduhan;
-$$;
-
--- Penghitung tayang per foto (dipakai juga untuk urutan "Terpopuler")
-create or replace function public.tambah_tayang_foto(fid uuid)
-returns bigint language sql security definer set search_path = public as $$
-  update public.foto set tayang = tayang + 1 where id = fid
-  returning tayang;
-$$;
-
--- Aturan akses (RLS): semua orang boleh MEMBACA,
--- hanya pengguna yang masuk (pemilik) yang boleh MENGUBAH.
-alter table public.album enable row level security;
-alter table public.foto enable row level security;
-alter table public.statistik enable row level security;
-
-create policy "baca album" on public.album for select using (true);
-create policy "kelola album" on public.album for all
-  to authenticated using (true) with check (true);
-create policy "baca foto" on public.foto for select using (true);
-create policy "kelola foto" on public.foto for all
-  to authenticated using (true) with check (true);
-create policy "baca statistik" on public.statistik for select using (true);
-
--- Tempat penyimpanan foto (bucket publik)
-insert into storage.buckets (id, name, public)
-values ('foto-album', 'foto-album', true)
-on conflict (id) do nothing;
-
-create policy "baca berkas foto" on storage.objects for select
-  using (bucket_id = 'foto-album');
-create policy "kelola berkas foto" on storage.objects for all
-  to authenticated using (bucket_id = 'foto-album')
-  with check (bucket_id = 'foto-album');</div>
-          <button class="btn small" id="btnCopySql" type="button">Salin Skrip SQL</button>
-          <h4>Sudah pernah memasang versi lama?</h4>
-          <p>Kalau galeri Anda sudah terpasang dari versi sebelumnya (belum ada kategori &amp; jumlah tayang), jalankan tambahan singkat ini saja di SQL Editor — aman, tidak menghapus data yang sudah ada:</p>
-          <div class="sql-box">alter table public.album add column if not exists kategori text not null default 'Lainnya';
-alter table public.foto add column if not exists tayang bigint not null default 0;
-
-create or replace function public.tambah_tayang_foto(fid uuid)
-returns bigint language sql security definer set search_path = public as $$
-  update public.foto set tayang = tayang + 1 where id = fid
-  returning tayang;
-$$;</div>
-          <h4>Buat akun pemilik</h4>
-          <ol start="4">
-            <li>Di menu kiri Supabase, buka <b>Authentication → Users</b>, klik <b>Add user → Create new user</b>.</li>
-            <li>Isi email Anda dan kata sandi untuk masuk ke galeri (ini kata sandi login pemilik website — jangan kirim ke siapa pun, termasuk lewat chat), centang <b>Auto Confirm User</b>, lalu klik <b>Create user</b>.</li>
-          </ol>
-          <h4>Ambil URL &amp; kunci publik proyek</h4>
-          <ol start="6">
-            <li>Buka <b>Project Settings (ikon gerigi) → API</b>. Di sana ada <b>Project URL</b> dan kunci <b>anon / public</b>. Dua nilai inilah yang dimasukkan ke website pada Langkah 2. Kunci <b>service_role</b> bersifat rahasia — <b>jangan pernah</b> memasukkannya ke website atau mengirimnya ke siapa pun.</li>
-          </ol>
-        </div>
-
-        <div class="guide-card">
-          <h3>Langkah 2 — Isi konfigurasi website</h3>
-          <ol>
-            <li>Buka file <code>index.html</code> galeri ini dengan editor teks (Notepad pun bisa).</li>
-            <li>Cari tulisan <code>KONFIGURASI</code> di bagian atas kode JavaScript (ada komentar "BAGIAN KONFIGURASI").</li>
-            <li>Isi <code>SUPABASE_URL</code> dengan Project URL dan <code>SUPABASE_ANON_KEY</code> dengan kunci anon/public dari Langkah 1 nomor 6. Contoh bentuknya:
-              <br /><code>SUPABASE_URL: "https://abcdefgh.supabase.co"</code>
-              <br /><code>SUPABASE_ANON_KEY: "eyJhbGciOi..."</code> (teks panjang)</li>
-            <li>Simpan file. Selesai — tidak ada kata sandi apa pun di dalam file ini.</li>
-          </ol>
-        </div>
-
-        <div class="guide-card">
-          <h3>Langkah 3 — Terbitkan ke Netlify (sekitar 3 menit)</h3>
-          <ol>
-            <li>Buka <b>netlify.com</b>, klik <b>Sign up</b> (gratis, bisa dengan GitHub/email), lalu masuk.</li>
-            <li>Di dasbor Netlify, buka menu <b>Sites</b>, lalu seret (drag &amp; drop) file <code>index.html</code> yang sudah diisi konfigurasi ke area bertuliskan <i>"Want to deploy a new site without connecting to Git? Drag and drop your site output folder here"</i>.</li>
-            <li>Tunggu beberapa detik — Netlify memberi alamat seperti <code>https://nama-acak.netlify.app</code>. Alamat itu adalah galeri publik Anda; bagikan ke siapa saja.</li>
-            <li>(Opsional) Ganti nama alamat: <b>Site configuration → Site details → Change site name</b>, mis. menjadi <code>galeri-saputri.netlify.app</code> bila masih tersedia.</li>
-            <li>Untuk memperbarui website di kemudian hari: buka <b>Deploys</b>, lalu seret file <code>index.html</code> versi baru ke area unggahan di halaman itu.</li>
-          </ol>
-        </div>
-
-        <div class="guide-card">
-          <h3>Langkah 4 — Membuat album &amp; mengunggah foto (pemakaian sehari-hari)</h3>
-          <ol>
-            <li>Buka galeri Anda, klik <b>Masuk Pemilik</b> di kanan atas.</li>
-            <li>Masukkan email &amp; kata sandi pemilik yang dibuat di Supabase (Langkah 1 nomor 5), klik <b>Masuk</b>.</li>
-            <li>Di panel <b>Buat Album Baru</b>, isi judul, pilih <b>kategori</b> album (Photography, Fashion, Travel, Portrait, Lifestyle, atau Lainnya), lalu klik <b>+ Buat Album</b>. Kategori tampil sebagai tombol saring di halaman utama, berdampingan dengan kotak pencarian dan pilihan urutan <b>Terbaru / Terpopuler</b>.</li>
-            <li>Klik kartu album yang baru dibuat untuk membukanya.</li>
-            <li>Di kotak <b>Unggah foto ke album ini</b>, pilih foto dari perangkat Anda (boleh banyak sekaligus), lalu klik <b>Unggah Foto</b>. Foto pertama otomatis menjadi sampul album.</li>
-            <li>Untuk mengubah judul album atau menghapus album/foto, buka albumnya saat sedang masuk sebagai pemilik — tombolnya ada di dalam album. Pengunjung yang tidak masuk hanya bisa melihat dan mengunduh.</li>
-            <li>Selesai memakai, klik <b>Keluar</b> di kanan atas.</li>
-          </ol>
-        </div>
-      </section>
     </main>
 
     <footer>
       <div class="foot-in">
         <span>Galeri Saputri — album foto publik.</span>
-        <span><a href="#panduan">Panduan Pemilik</a> · Foto tersimpan di Supabase · Website dihosting di Netlify</span>
+        <span>Foto tersimpan di Supabase · Website dihosting di Netlify</span>
       </div>
     </footer>
 
@@ -1457,8 +1282,7 @@ $$;</div>
 
         $("btnLoginOpen").addEventListener("click", function () {
           if (!terkonfigurasi) {
-            toast("Galeri belum terhubung ke Supabase. Ikuti Panduan Pemilik Langkah 1–2 dulu.");
-            document.getElementById("panduan").scrollIntoView({ behavior: "smooth" });
+            toast("Galeri belum terhubung ke Supabase.");
             return;
           }
           $("msgLogin").textContent = "";
@@ -1490,21 +1314,6 @@ $$;</div>
         $("formEditAlbum").addEventListener("submit", function (e) { e.preventDefault(); simpanEditAlbum(); });
         $("btnDeleteAlbum").addEventListener("click", function () {
           if (state.albumAktif) hapusAlbum(state.albumAktif.id);
-        });
-
-        $("btnCopySql").addEventListener("click", function () {
-          var teks = $("sqlBox").textContent;
-          function sukses() { toast("Skrip SQL tersalin. Tempel di SQL Editor Supabase, lalu klik Run."); }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(teks).then(sukses).catch(function () { pilihTeksSql(); });
-          } else { pilihTeksSql(); }
-          function pilihTeksSql() {
-            var range = document.createRange();
-            range.selectNodeContents($("sqlBox"));
-            var sel = window.getSelection();
-            sel.removeAllRanges(); sel.addRange(range);
-            toast("Skrip SQL terpilih — salin dengan Ctrl+C / salin manual.");
-          }
         });
 
         if (terkonfigurasi) {
