@@ -378,12 +378,9 @@
           <h1>Galeri S&amp;A</h1>
           <p>Ini adalah galeri foto kakak adik Saputri dan Adinda. Pilih galeri yang mau kamu lihat.</p>
           <div class="stats" aria-label="Statistik galeri">
-            <div class="stat"><b id="statPengunjung">–</b><span>pengunjung</span></div>
-            <div class="stat"><b id="statUnduhan">–</b><span>unduhan album (ZIP)</span></div>
             <div class="stat"><b id="statAlbum">–</b><span>album</span></div>
             <div class="stat"><b id="statFoto">–</b><span>foto</span></div>
           </div>
-          <p class="stat-note">Angka pengunjung dihitung hemat agar tidak membengkak.</p>
           <div class="banner warn hidden" id="demoBanner">
             <b>Mode contoh:</b> galeri ini belum terhubung ke penyimpanan online (Supabase), jadi isi yang tampil adalah contoh tampilan.
           </div>
@@ -815,18 +812,9 @@
          (sessionStorage), unduhan dihitung 1x per ZIP selesai.
          ============================================================ */
       function muatStatistik() {
-        if (!terkonfigurasi) {
-          $("statPengunjung").textContent = "0";
-          $("statUnduhan").textContent = "0";
-          return;
-        }
-        sb.from("statistik").select("pengunjung, unduhan").eq("id", 1).single()
-          .then(function (res) {
-            if (res.data) {
-              $("statPengunjung").textContent = formatAngka(res.data.pengunjung);
-              $("statUnduhan").textContent = formatAngka(res.data.unduhan);
-            }
-          });
+        /* Angka pengunjung & unduhan tidak lagi ditampilkan di beranda
+           (permintaan pemilik 2026-12-15); pencatatannya tetap jalan
+           di belakang layar lewat catatKunjungan/catatUnduhan. */
       }
       function catatKunjungan() {
         if (!terkonfigurasi) return;
@@ -835,17 +823,11 @@
           if (sessionStorage.getItem(kunci)) return; // sudah dihitung di sesi ini
           sessionStorage.setItem(kunci, "1");
         } catch (e) { /* bila storage tidak tersedia, tetap catat sekali per muat halaman */ }
-        sb.rpc("tambah_pengunjung").then(function (res) {
-          if (res.data != null) $("statPengunjung").textContent = formatAngka(res.data);
-          else muatStatistik();
-        });
+        sb.rpc("tambah_pengunjung");
       }
       function catatUnduhan() {
         if (!terkonfigurasi) return Promise.resolve();
-        return sb.rpc("tambah_unduhan").then(function (res) {
-          if (res.data != null) $("statUnduhan").textContent = formatAngka(res.data);
-          else muatStatistik();
-        });
+        return sb.rpc("tambah_unduhan");
       }
 
       /* ============================================================
